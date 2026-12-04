@@ -1,7 +1,7 @@
 +++
 date = '2026-11-27T09:23:29-06:00'
 draft = false
-title = 'Ev Gas'
+title = 'EV vs. Gas: Am I Crazy or is this really cheaper?'
 +++
 
 # Is it really cheaper to get an EV in this day and age?
