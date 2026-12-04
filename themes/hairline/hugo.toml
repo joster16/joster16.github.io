@@ -1,0 +1,6 @@
+# Theme defaults; your site's hugo.toml overrides these.
+[params]
+  homeTags = []          # tag columns on the home page, in order. Empty = all tags, most-used first
+  showUntagged = true    # extra "Other" column for posts with no tags
+  dateFormat = "Jan 2"
+

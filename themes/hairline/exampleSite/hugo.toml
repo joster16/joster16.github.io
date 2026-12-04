@@ -1,0 +1,47 @@
+baseURL = "https://YOUR-USERNAME.github.io/"
+title = "Jacob"
+theme = "hairline"
+locale = "en"
+
+[params]
+  author = "Jacob"
+  description = "Notes, projects, and photos."
+  mainSections = ["post"]          # which section feeds the home page columns
+  # Home-page columns, in order. Leave empty to show every tag, most-used first.
+  homeTags = ["Instrumentation", "Firmware", "Homelab"]
+  showUntagged = true              # "Other" column for posts without tags
+  [[params.links]]                 # footer links
+    name = "GitHub"
+    url = "https://github.com/YOUR-USERNAME"
+
+[menus]
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/post"
+    weight = 10
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 20
+  [[menus.main]]
+    name = "Photography"
+    url = "https://www.flickr.com/photos/YOUR-ALIAS/"
+    weight = 30
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 40
+
+# ---- These must be in YOUR site's hugo.toml (Hugo ignores markup settings in themes).
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  # Code colours come from the theme CSS, so they follow light/dark mode.
+  [markup.highlight]
+    noClasses = false
+  # Leaves math alone so KaTeX can render it (posts opt in with `math = true`).
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['\[', '\]'], ['$$', '$$']]
+      inline = [['\(', '\)'], ['$', '$']]

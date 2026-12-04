@@ -1,17 +1,10 @@
 baseURL = 'https://joster16.github.io/'
 locale = 'en-us'
 title = 'Jacob Oster Project Site'
-theme = "risotto"
+theme = "hairline"
 
 [markup.goldmark.renderer]
   unsafe = true
-
-[params]
-  [params.theme]
-    palette = "tokyo-night-dark"
-  [params.about]
-    title = "Jacob Oster"
-    description = "Mechanical Engineer. 2023 Arkansas State Graduate. Passionate about Motorsports and Space."
 
 [menus]
   [[menus.main]]

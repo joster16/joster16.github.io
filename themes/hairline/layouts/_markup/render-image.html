@@ -1,0 +1,8 @@
+{{- /* Markdown images: lazy-load, and use the title as a caption. */ -}}
+{{- $src := .Destination -}}
+{{- with .Page.Resources.Get .Destination }}{{ $src = .RelPermalink }}{{ end -}}
+{{- if .Title -}}
+<figure><img src="{{ $src }}" alt="{{ .Text }}" loading="lazy"><figcaption>{{ .Title }}</figcaption></figure>
+{{- else -}}
+<img src="{{ $src }}" alt="{{ .Text }}" loading="lazy">
+{{- end -}}

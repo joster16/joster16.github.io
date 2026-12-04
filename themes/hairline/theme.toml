@@ -1,0 +1,4 @@
+name = "Hairline"
+license = "MIT"
+description = "Minimal, theme-light blog: hairline rules, system fonts, tag-column home page."
+min_version = "0.146.0"

@@ -1,0 +1,5 @@
+{{- /* One post row: small mono date + title. Context: a page. */ -}}
+<a class="post-row" href="{{ .RelPermalink }}">
+  <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (site.Params.dateFormat | default "Jan 2") }}<br>{{ .Date.Year }}</time>
+  <span class="title">{{ .LinkTitle }}</span>
+</a>

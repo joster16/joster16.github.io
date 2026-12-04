@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="narrow">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <div class="chrono">
+    {{- range .Pages.GroupByDate "2006" }}
+    <h2 class="year">{{ .Key }}</h2>
+      {{- range .Pages }}
+      <a class="chrono-row" href="{{ .RelPermalink }}">
+        <time class="date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 02" }}</time>
+        <span class="title">{{ .LinkTitle }}</span>
+        <span class="tag">{{ range $i, $t := .GetTerms "tags" }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}</span>
+      </a>
+      {{- end }}
+    {{- end }}
+  </div>
+</div>
+{{ end }}

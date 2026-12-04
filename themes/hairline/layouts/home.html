@@ -1,0 +1,32 @@
+{{ define "main" }}
+<div class="home">
+  {{ with .Content }}<div class="intro prose">{{ . }}</div>{{ end }}
+
+  {{- $posts := where site.RegularPages "Section" "in" (site.Params.mainSections | default (slice "post" "posts" "blog")) }}
+  {{- $tags := site.Params.homeTags }}
+  {{- if not $tags }}{{ $tags = slice }}{{ range site.Taxonomies.tags.ByCount }}{{ $tags = $tags | append .Page.Title }}{{ end }}{{ end }}
+
+  <div class="home-grid">
+    {{- range $tags }}
+      {{- $term := site.GetPage (printf "/tags/%s" (urlize .)) }}
+      {{- with $term }}
+      <section class="col">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{- range .Pages.ByDate.Reverse }}{{ partial "row.html" . }}{{ end }}
+      </section>
+      {{- end }}
+    {{- end }}
+    {{- if site.Params.showUntagged | default true }}
+      {{- $untagged := slice }}{{ range $posts }}{{ if not .Params.tags }}{{ $untagged = $untagged | append . }}{{ end }}{{ end }}
+      {{- with $untagged }}
+      <section class="col">
+        <h2>Other</h2>
+        {{- range sort . "Date" "desc" }}{{ partial "row.html" . }}{{ end }}
+      </section>
+      {{- end }}
+    {{- end }}
+  </div>
+
+  <p class="more"><a href="{{ "post/" | relURL }}">all posts, chronologically →</a></p>
+</div>
+{{ end }}
